@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Эстетичный маникюр, индивидуальный подход и забота о красоте ваших рук.">
+  <title>Nail Studio — маникюр с любовью</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f8f4ef;
+      --beige: #e9ddd1;
+      --brown: #725b50;
+      --dark: #382f2b;
+      --white: #fffdfb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: "Manrope", sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    img { max-width: 100%; display: block; }
+
+    .header {
+      padding: 18px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 32px;
+    }
+
+    .logo span { color: #a78677; font-style: italic; }
+
+    .nav { display: flex; gap: 24px; font-size: 12px; }
+
+    .nav a:hover { color: #a78677; }
+
+    .button {
+      display: inline-block;
+      background: var(--brown);
+      color: white;
+      padding: 13px 25px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      transition: .3s;
+    }
+
+    .button:hover { background: #98786a; transform: translateY(-2px); }
+
+    .hero {
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 50px;
+      padding: 70px 9%;
+    }
+
+    .eyebrow {
+      color: #a58a7b;
+      font-size: 10px;
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+    }
+
+    h1, h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 400;
+      line-height: 1.05;
+    }
+
+    h1 { font-size: clamp(55px, 7vw, 88px); }
+
+    h1 em, h2 em { color: #a78677; }
+
+    .hero-text { margin: 25px 0 30px; color: #796d66; max-width: 400px; }
+
+    .hero-image {
+      min-height: 480px;
+      border-radius: 180px 180px 4px 4px;
+      background: linear-gradient(145deg, #e6d8cc, #cbb5a7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+      color: #725b50;
+    }
+
+    .hero-image span { font-family: "Cormorant Garamond", serif; font-size: 28px; }
+
+    .section { padding: 100px 9%; }
+
+    .section-heading { text-align: center; margin-bottom: 45px; }
+
+    h2 { font-size: clamp(42px, 5vw, 62px); margin-bottom: 15px; }
+
+    .section-heading > p:last-child { color: #887a72; }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 35px;
+    }
+
+    .filter {
+      border: 1px solid #d9c9bd;
+      background: transparent;
+      color: var(--brown);
+      padding: 9px 20px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+    }
+
+    .filter.active, .filter:hover { background: var(--brown); color: white; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .work-card {
+      min-height: 300px;
+      background: linear-gradient(145deg, #e7d9cf, #cdb9ab);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: #725b50;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 25px;
+    }
+
+    .work-card.hidden { display: none; }
+
+    .services { background: #f0e8e0; }
+
+    .price-list { max-width: 720px; margin: auto; }
+
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 5px;
+      border-bottom: 1px solid #d8c9bd;
+      font-size: 14px;
+    }
+
+    .price-item span:last-child { color: var(--brown); white-space: nowrap; }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-image {
+      min-height: 400px;
+      background: linear-gradient(145deg, #e7d9cf, #cdb9ab);
+      display: grid;
+      place-items: center;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      color: #725b50;
+    }
+
+    .about-content p:not(.eyebrow) { margin: 25px 0 30px; color: #796d66; }
+
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .review { padding: 35px; background: var(--white); text-align: center; }
+
+    .stars { color: #b28e77; letter-spacing: 4px; margin-bottom: 15px; }
+
+    .review p { color: #796d66; margin-bottom: 18px; }
+
+    .contacts { background: #f0e8e0; text-align: center; }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 30px 0;
+    }
+
+    .contact-info { color: #796d66; font-size: 13px; margin-top: 8px; }
+
+    .footer {
+      padding: 35px 7%;
+      text-align: center;
+      background: var(--white);
+    }
+
+    .footer p { font-size: 11px; color: #93857d; margin-top: 10px; }
+
+    @media(max-width: 750px) {
+      .header { flex-wrap: wrap; gap: 15px; }
+      .nav { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; gap: 12px; }
+      .hero, .about { grid-template-columns: 1fr; }
+      .hero { padding: 55px 7%; }
+      .hero-image { min-height: 350px; }
+      .section { padding: 70px 6%; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .work-card { min-height: 210px; }
+      .reviews { grid-template-columns: 1fr; }
+    }
+
+    @media(max-width: 420px) {
+      .gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .work-card { min-height: 170px; font-size: 19px; }
+      .button { padding: 12px 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <a href="#home" class="logo">Nail <span>Studio</span></a>
+  <nav class="nav">
+    <a href="#home">Главная</a>
+    <a href="#portfolio">Работы</a>
+    <a href="#services">Услуги</a>
+    <a href="#about">О мастере</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <a href="#contacts" class="button">Записаться</a>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div>
+      <p class="eyebrow">BEAUTY • CARE • STYLE</p>
+      <h1>Красота<br>в каждой <em>детали</em></h1>
+      <p class="hero-text">Маникюр, который подчёркивает вашу индивидуальность. Эстетика, качество и забота о ваших руках.</p>
+      <a href="#contacts" class="button">Записаться на маникюр</a>
+    </div>
+    <div class="hero-image">
+      <span>Здесь будет главная фотография мастера</span>
+    </div>
+  </section>
+
+  <section class="section" id="portfolio">
+    <div class="section-heading">
+      <p class="eyebrow">MY PORTFOLIO</p>
+      <h2>Мои <em>работы</em></h2>
+      <p>Каждая работа — внимание к деталям.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter active" data-filter="all">Все</button>
+      <button class="filter" data-filter="nude">Нюд</button>
+      <button class="filter" data-filter="french">Френч</button>
+      <button class="filter" data-filter="design">Дизайн</button>
+      <button class="filter" data-filter="other">Другое</button>
+    </div>
+
+    <div class="gallery">
+      <div class="work-card" data-category="nude">Фото работы 1</div>
+      <div class="work-card" data-category="french">Фото работы 2</div>
+      <div class="work-card" data-category="design">Фото работы 3</div>
+      <div class="work-card" data-category="other">Фото работы 4</div>
+      <div class="work-card" data-category="nude">Фото работы 5</div>
+      <div class="work-card" data-category="french">Фото работы 6</div>
+    </div>
+  </section>
+
+  <section class="section services" id="services">
+    <div class="section-heading">
+      <p class="eyebrow">PRICE LIST</p>
+      <h2>Услуги и <em>цены</em></h2>
+      <p>Качественный уход и безупречный результат.</p>
+    </div>
+    <div class="price-list">
+      <div class="price-item"><span>Маникюр</span><span>от 000 грн</span></div>
+      <div class="price-item"><span>Маникюр + покрытие</span><span>от 000 грн</span></div>
+      <div class="price-item"><span>Укрепление ногтей</span><span>от 000 грн</span></div>
+      <div class="price-item"><span>Наращивание</span><span>от 000 грн</span></div>
+      <div class="price-item"><span>Дизайн ногтей</span><span>от 000 грн</span></div>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="about-image">Фото мастера</div>
+    <div class="about-content">
+      <p class="eyebrow">ABOUT ME</p>
+      <h2>Привет! Я <em>ваш мастер</em></h2>
+      <p>Меня зовут [Имя]. Я люблю создавать красивые, аккуратные и эстетичные ногти. Для меня важны качество, безопасность и комфорт каждого клиента.</p>
+      <a href="#contacts" class="button">Буду рада знакомству</a>
+    </div>
+  </section>
+
+  <section class="section" id="reviews">
+    <div class="section-heading">
+      <p class="eyebrow">KIND WORDS</p>
+      <h2>Отзывы <em>клиентов</em></h2>
+    </div>
+    <div class="reviews">
+      <article class="review">
+        <div class="stars">★★★★★</div>
+        <p>«Очень красивый маникюр! Всё аккуратно и с любовью к деталям».</p>
+        <strong>Имя клиента</strong>
+      </article>
+      <article class="review">
+        <div class="stars">★★★★★</div>
+        <p>«Приятная атмосфера и прекрасный результат. Обязательно вернусь!».</p>
+        <strong>Имя клиента</strong>
+      </article>
+    </div>
+  </section>
+
+  <section class="section contacts" id="contacts">
+    <div class="section-heading">
+      <p class="eyebrow">CONTACTS</p>
+      <h2>Буду ждать <em>вас</em></h2>
+      <p>Для записи и уточнения свободного времени напишите мне.</p>
+    </div>
+    <div class="contact-buttons">
+      <a class="button" href="https://t.me/" target="_blank" rel="noopener">Записаться в Telegram</a>
+      <a class="button" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="contact-info">Адрес: [Укажите адрес или район]</p>
+    <p class="contact-info">График: [Укажите рабочие дни и часы]</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <a href="#home" class="logo">Nail <span>Studio</span></a>
+  <p>© <span id="year"></span> Nail Studio. Все права защищены.</p>
+</footer>
+
+<script>
+  // Фильтрация работ
+  const filters = document.querySelectorAll(".filter");
+  const cards = document.querySelectorAll(".work-card");
+
+  filters.forEach(button => {
+    button.addEventListener("click", () => {
+      filters.forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
+
+      const category = button.dataset.filter;
+
+      cards.forEach(card => {
+        const show = category === "all" ||
+          card.dataset.category === category;
+        card.classList.toggle("hidden", !show);
+      });
+    });
+  });
+
+  // Автоматический год в подвале
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
