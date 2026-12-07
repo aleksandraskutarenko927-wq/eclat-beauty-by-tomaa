@@ -246,6 +246,46 @@
       .work-card { min-height: 170px; font-size: 19px; }
       .button { padding: 12px 16px; }
     }
+    /* Горизонтальная галерея Eclat Beauty */
+.gallery {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 10px 0 20px;
+    scrollbar-width: thin;
+}
+
+.gallery .work-card {
+    flex: 0 0 280px;
+    height: 360px;
+    min-height: 360px;
+    padding: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    background-size: cover;
+    background-position: center;
+}
+
+.gallery::-webkit-scrollbar {
+    height: 6px;
+}
+
+.gallery::-webkit-scrollbar-thumb {
+    background: #a8877a;
+    border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+    .gallery .work-card {
+        flex: 0 0 78vw;
+        height: 390px;
+        min-height: 390px;
+    }
+}
   </style>
 </head>
 
@@ -293,6 +333,9 @@
 </div>
     </div>
 
+    <div class="gallery-wrap">
+    <button class="gallery-arrow prev" onclick="scrollGallery(-1)" aria-label="Предыдущие фото">‹</button>
+
     <div class="gallery">
   <div class="work-card" data-category="nude" style="background: url('tomaa-photo-01.webp') center/cover no-repeat;"></div>
 <div class="work-card" data-category="nude" style="background: url('tomaa-photo-02.webp') center/cover no-repeat;"></div>
@@ -305,6 +348,8 @@
 <div class="work-card" data-category="nude" style="background: url('tomaa-photo-10.webp') center/cover no-repeat;"></div>
 <div class="work-card" data-category="nude" style="background: url('tomaa-photo-11.webp') center/cover no-repeat;"></div>
     </div>
+      <button class="gallery-arrow next" onclick="scrollGallery(1)" aria-label="Следующие фото">›</button>
+</div>
   </section>
 
  
