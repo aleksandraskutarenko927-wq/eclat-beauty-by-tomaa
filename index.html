@@ -257,6 +257,37 @@
     padding: 10px 0 20px;
     scrollbar-width: thin;
 }
+    .gallery-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.gallery-arrow {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #a8877a;
+    border-radius: 50%;
+    background: #fffdfb;
+    color: #725b50;
+    font-size: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+  .gallery-arrow:hover {
+    background: #725b50;
+    color: white;
+}
+}
+
+.gallery-arrow:hover {
+    background: #725b50;
+    color: white;
+}
 
 .gallery .work-card {
     flex: 0 0 280px;
