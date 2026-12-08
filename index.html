@@ -509,7 +509,7 @@
     });
   }); // Переключение фотографий галереи
 function scrollGallery(direction) {
-    const gallery = document.querySelector(".gallery");
+   const gallery = document.querySelector(".gallery-wrap .gallery");
     gallery.scrollBy({
         left: direction * 300,
         behavior: "smooth"
@@ -519,6 +519,77 @@ function scrollGallery(direction) {
   // Автоматический год в подвале
   document.getElementById("year").textContent =
     new Date().getFullYear();
+  // Просмотр фотографий на весь экран
+const lightbox = document.createElement("div");
+lightbox.id = "photo-lightbox";
+
+lightbox.style.cssText = `
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.94);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+`;
+
+lightbox.innerHTML = `
+    <button id="lightbox-close" style="position:absolute;top:20px;right:25px;font-size:38px;color:white;background:none;border:0;cursor:pointer;">&times;</button>
+    <button id="lightbox-prev" style="position:absolute;left:20px;font-size:42px;color:white;background:none;border:0;cursor:pointer;">&#10094;</button>
+    <img id="lightbox-image" style="max-width:85%;max-height:85%;object-fit:contain;">
+    <button id="lightbox-next" style="position:absolute;right:20px;font-size:42px;color:white;background:none;border:0;cursor:pointer;">&#10095;</button>
+`;
+
+document.body.appendChild(lightbox);
+
+let currentPhoto = 0;
+let photos = [];
+
+function openPhoto(index) {
+    photos = [...document.querySelectorAll(".work-card:not(.hidden)")];
+    currentPhoto = index;
+    showPhoto();
+    lightbox.style.display = "flex";
+}
+
+function showPhoto() {
+    const background = getComputedStyle(photos[currentPhoto]).backgroundImage;
+    const url = background.match(/url\(["']?(.*?)["']?\)/);
+    if (url) {
+        document.getElementById("lightbox-image").src = url[1];
+    }
+}
+
+function changePhoto(direction) {
+    currentPhoto = (currentPhoto + direction + photos.length) % photos.length;
+    showPhoto();
+}
+
+document.querySelectorAll(".work-card").forEach(card => {
+    card.style.cursor = "pointer";
+    card.addEventListener("click", () => {
+        const visiblePhotos = [...document.querySelectorAll(".work-card:not(.hidden)")];
+        openPhoto(visiblePhotos.indexOf(card));
+    });
+});
+
+document.getElementById("lightbox-close").onclick = () => {
+    lightbox.style.display = "none";
+};
+
+document.getElementById("lightbox-prev").onclick = () => changePhoto(-1);
+document.getElementById("lightbox-next").onclick = () => changePhoto(1);
+
+lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) lightbox.style.display = "none";
+});
+
+document.addEventListener("keydown", event => {
+    if (lightbox.style.display !== "flex") return;
+    if (event.key === "Escape") lightbox.style.display = "none";
+    if (event.key === "ArrowRight") changePhoto(1);
+    if (event.key === "ArrowLeft") changePhoto(-1);
+});
 </script>
 
 </body>
