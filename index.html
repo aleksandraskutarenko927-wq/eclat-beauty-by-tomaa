@@ -507,7 +507,14 @@
         card.classList.toggle("hidden", !show);
       });
     });
-  });
+  }); // Переключение фотографий галереи
+function scrollGallery(direction) {
+    const gallery = document.querySelector(".gallery");
+    gallery.scrollBy({
+        left: direction * 300,
+        behavior: "smooth"
+    });
+}
 
   // Автоматический год в подвале
   document.getElementById("year").textContent =
