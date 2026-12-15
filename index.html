@@ -317,7 +317,52 @@
         min-height: 390px;
     }
 }
-  </style>
+/* Красивая галерея на телефонах */
+@media (max-width: 600px) {
+  .gallery-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0 12px;
+  }
+
+  .gallery {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 0;
+    gap: 12px;
+  }
+
+  .gallery .work-card {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 70vh;
+    min-height: 380px;
+    max-height: 560px;
+    border-radius: 16px;
+  }
+
+ .gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 32px;
+    height: 32px;
+    font-size: 22px;
+    background: rgba(255, 253, 251, 0.9);
+}
+  .gallery-arrow.prev {
+    left: 20px;
+  }
+
+  .gallery-arrow.next {
+    right: 20px;
+  }
+}
+    
+
+  </style> 
 </head>
 
 <body>
