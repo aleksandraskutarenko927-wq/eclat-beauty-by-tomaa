@@ -402,7 +402,69 @@
   }
 }
     
+/* Блок онлайн-записи */
+.booking-preview {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    padding: 65px 9%;
+    background: #f8f2ef;
+    border-top: 1px solid #eee3dd;
+    border-bottom: 1px solid #eee3dd;
+}
 
+.booking-heading {
+    max-width: 650px;
+}
+
+.booking-heading .eyebrow {
+    color: #a58a7b;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.booking-heading h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 400;
+    color: #51423d;
+    margin: 0 0 15px;
+}
+
+.booking-heading h2 em {
+    color: #b18c80;
+}
+
+.booking-heading p {
+    color: #796d66;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.booking-action .button {
+    white-space: nowrap;
+    padding: 17px 30px;
+    background: #c9aaa0;
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.booking-action .button:hover {
+    background: #8f7168;
+}
+
+@media (max-width: 768px) {
+    .booking-preview {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 50px 7%;
+        gap: 25px;
+    }
+}
   </style> 
 </head>
 
@@ -434,6 +496,21 @@
 </div>
   </section>
 
+ 
+  <section class="booking-preview">
+    <div class="booking-heading">
+        <p class="eyebrow">ЗАПИС НА ПРОЦЕДУРУ</p>
+        <h2>Коли вам <em>зручно завітати?</em></h2>
+        <p>Оберіть зручний час для вашої краси та відпочинку.</p>
+    </div>
+
+    <div class="booking-action">
+        <a href="https://booking.easyweek.com.ua/master-toma/team/360746/368861"
+           class="button" target="_blank" rel="noopener">
+            Переглянути вільний час
+        </a>
+    </div>
+</section> 
   <section class="section" id="portfolio">
     <div class="section-heading">
     <p class="eyebrow">МОЄ ПОРТФОЛІО</p>
