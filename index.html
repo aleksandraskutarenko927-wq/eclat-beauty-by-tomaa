@@ -405,13 +405,15 @@
 /* Блок онлайн-записи */
 .booking-preview {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
-    gap: 40px;
-   padding: 85px 9%;
-   background: #f5ece7;
-    border-top: 1px solid #eee3dd;
-    border-bottom: 1px solid #eee3dd;
+    gap: 35px;
+    padding: 85px 9%;
+    background:
+        linear-gradient(rgba(255, 250, 247, 0.84), rgba(255, 250, 247, 0.84)),
+        url('tomaa-photo-01.webp') center/cover no-repeat;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(90, 60, 50, 0.10);
 }
 
 .booking-heading {
