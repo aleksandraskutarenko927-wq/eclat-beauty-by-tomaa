@@ -467,6 +467,39 @@
         gap: 25px;
     }
 }
+    /* Красивое оформление календаря EasyWeek */
+.booking-action {
+    width: 100%;
+    max-width: 760px;
+    padding: 24px;
+    margin: 0 auto;
+    background: rgba(255, 250, 247, 0.90);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 28px;
+    box-shadow: 0 15px 45px rgba(90, 60, 50, 0.16);
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+}
+
+.booking-action iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    border: 0;
+    border-radius: 18px;
+    background: #fff;
+}
+
+@media (max-width: 768px) {
+    .booking-action {
+        padding: 10px;
+        border-radius: 20px;
+    }
+
+    .booking-action iframe {
+        border-radius: 14px;
+    }
+}
   </style> <!-- EasyWeek Booking Software: https://easyweek.com.ua -->
 <script src="https://booking.easyweek.com.ua/widget.js"></script>
 </head>
